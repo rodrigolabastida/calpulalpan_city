@@ -401,7 +401,7 @@
                 </div>
                 <div class="data-group" style="margin-bottom: 0;">
                     <span class="data-label">PUERTO</span>
-                    <span class="data-value" id="server-port">25565</span>
+                    <span class="data-value" id="server-port">19132</span>
                 </div>
             </div>
             
@@ -549,9 +549,9 @@
         function copyIP() {
             const ip = document.getElementById('server-ip').innerText;
             const port = document.getElementById('server-port').innerText;
-            const fullIP = `${ip}:${port}`;
+            const textToCopy = `IP: ${ip}\nPuerto: ${port}`;
             
-            navigator.clipboard.writeText(fullIP).then(() => {
+            navigator.clipboard.writeText(textToCopy).then(() => {
                 const btn = document.getElementById('copy-btn');
                 const originalHtml = btn.innerHTML;
                 
