@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Calpulalpan.org | Servidor de Minecraft</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre un mundo alterno. La recreación virtual de Calpulalpan, Tlaxcala, diseñada para la comunidad en Minecraft.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --dark-bg: #111111;
+            --light-bg: #FFFFFF;
+            --text-dark: #222222;
+            --text-light: #F4F4F4;
+            --yellow-accent: #FFD700;
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-dark: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .logo-font {
+            font-family: 'Press Start 2P', 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.8);
+            line-height: 1.4;
+        }
+
+        .text-yellow { color: var(--yellow-accent); }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; padding: 0; }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #222;
+        }
+
+        .menu-btn {
+            font-size: 1.8rem;
+            color: var(--yellow-accent);
+            cursor: pointer;
+            z-index: 1002;
+            transition: 0.3s;
+        }
+        .menu-btn:hover { color: white; }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            background-color: #0c0c0c;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s ease-in-out;
+            z-index: 1001;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.9);
+            border-left: 2px solid var(--yellow-accent);
+        }
+        .nav-menu.active { right: 0; }
+        .nav-menu ul li { margin: 25px 0; text-align: center; }
+        .nav-menu ul li a {
+            font-size: 1.5rem;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .nav-menu ul li a:hover { color: var(--yellow-accent); }
+        
+        .nav-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); z-index: 999;
+            opacity: 0; visibility: hidden; transition: 0.3s;
+            backdrop-filter: blur(4px);
+        }
+        .nav-overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            background-color: #000;
+            background-image: url('assets/img/portada.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.65);
+            z-index: 1;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            pointer-events: none; /* Let clicks pass through to particles */
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .hero-content .btn-primary, .hero-content .server-card { 
+            pointer-events: auto; /* Buttons and cards must be clickable */
+        }
+
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+        
+        .hero-subtitle {
+            font-size: 1.2rem; font-weight: 300; color: #ccc; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* Server Card adaptada al estilo oscuro/amarillo */
+        .server-card {
+            background-color: rgba(59, 59, 59, 0.9);
+            border-top: 4px solid #6c6c6c; border-left: 4px solid #6c6c6c;
+            border-bottom: 4px solid #1c1c1c; border-right: 4px solid #1c1c1c;
+            border-radius: 0px;
+            padding: 30px;
+            margin: 30px auto;
+            display: inline-block;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.6);
+            text-align: center;
+            backdrop-filter: blur(8px);
+            min-width: 280px;
+            animation: floatItem 6s ease-in-out infinite 1s;
+        }
+
+        .data-group { margin-bottom: 20px; }
+        .data-label {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #aaa;
+            margin-bottom: 8px; display: block; font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        .data-value {
+            font-size: 1.3rem; font-family: 'Press Start 2P', 'Anton', sans-serif; color: var(--text-light);
+            letter-spacing: 1px; text-shadow: 3px 3px 0px #000;
+        }
+
+        .btn-primary {
+            background-color: #7b7b7b;
+            color: #ffffff;
+            padding: 15px 35px;
+            font-size: 0.9rem;
+            font-weight: normal;
+            font-family: 'Press Start 2P', monospace;
+            text-transform: uppercase;
+            border-radius: 0px;
+            border-top: 4px solid #cecece;
+            border-left: 4px solid #cecece;
+            border-bottom: 4px solid #3b3b3b;
+            border-right: 4px solid #3b3b3b;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+            text-shadow: 3px 3px 0px #313131;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .btn-primary:hover { background-color: #8c8c8c; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.6); }
+        .btn-primary:active {
+            border-top: 4px solid #3b3b3b;
+            border-left: 4px solid #3b3b3b;
+            border-bottom: 4px solid #cecece;
+            border-right: 4px solid #cecece;
+            transform: translateY(4px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+
+        /* --- SECCIÓN BLANCA --- */
+        .section-white { background-color: var(--light-bg); padding: 70px 20px; text-align: center; }
+        
+        .section-title { font-size: 2.5rem; color: var(--dark-bg); margin-bottom: 50px; }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background-color: var(--yellow-accent); margin: 10px auto 0;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @keyframes floatItem {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+
+        .service-card {
+            background: #c6c6c6; padding: 40px 30px; border-radius: 0px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.2); 
+            border-top: 4px solid #fff; border-left: 4px solid #fff;
+            border-bottom: 4px solid #555; border-right: 4px solid #555;
+            text-align: left; transition: 0.3s;
+            animation: floatItem 4s ease-in-out infinite;
+        }
+        .service-card:hover { transform: scale(1.05) translateY(-5px); box-shadow: 15px 15px 0px rgba(0,0,0,0.3); z-index: 10; position: relative;}
+        .service-card h3 { color: #333; font-size: 1.1rem; margin-bottom: 15px; text-shadow: 2px 2px 0px #aaa; }
+
+        /* --- SECCIÓN OSCURA --- */
+        .portfolio-section {
+            background-color: var(--dark-bg);
+            padding: 80px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .portfolio-title { font-size: 2.5rem; color: white; margin-bottom: 50px; }
+        .portfolio-title::after {
+            content: ''; display: block; width: 60px; height: 4px;
+            background-color: var(--yellow-accent); margin: 10px auto 0;
+        }
+
+        .project-card {
+            background-color: #3b3b3b;
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+            text-align: left;
+            transition: 0.3s;
+            border-top: 4px solid #6c6c6c; border-left: 4px solid #6c6c6c;
+            border-bottom: 4px solid #1c1c1c; border-right: 4px solid #1c1c1c;
+            animation: floatItem 5s ease-in-out infinite reverse;
+        }
+
+        .project-card:hover { transform: scale(1.05); box-shadow: 15px 15px 0px rgba(0,0,0,0.7); z-index: 10; position: relative;}
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid #333;
+            background-color: #222;
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        .project-content { padding: 25px; }
+        
+        .category-badge {
+            background-color: var(--yellow-accent);
+            color: var(--dark-bg);
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0a0a0a; color: #ccc;
+            padding: 60px 20px 20px 20px; font-size: 0.95rem;
+            border-top: 3px solid var(--yellow-accent);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        .footer-grid {
+            display: grid; grid-template-columns: 1fr; gap: 40px; margin-bottom: 50px;
+        }
+        @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+
+        .footer-col h4 {
+            color: var(--yellow-accent); font-family: 'Anton', sans-serif;
+            font-size: 1.3rem; margin-bottom: 25px; letter-spacing: 1px;
+        }
+        .footer-col ul li { margin-bottom: 15px; }
+        .footer-col a:hover { color: var(--yellow-accent); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.6rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-font" style="font-size: 1.5rem;">
+            CALPULALPAN<span class="text-yellow">.ORG</span>
+        </div>
+        <div class="menu-btn" id="menuBtn">☰</div>
+
+        <!-- Navegación Oculta -->
+        <div class="nav-overlay" id="navOverlay"></div>
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#lugares">Lugares</a></li>
+                <li><a href="#contacto" class="text-yellow">Comunidad</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1>DESCUBRE UN <br><span class="text-yellow">MUNDO ALTERNO</span></h1>
+            <p class="hero-subtitle">LA RECREACIÓN VIRTUAL DE CALPULALPAN, TLAXCALA</p> 
+            <p style="color: #bbb; max-width: 600px; margin: 0 auto; font-style: italic;">
+                Diseñada para la comunidad en Minecraft.
+            </p>
+
+            <div class="server-card">
+                <div class="data-group">
+                    <span class="data-label">DIRECCIÓN (IP)</span>
+                    <span class="data-value" id="server-ip">srv1546466.hstgr.cloud</span>
+                </div>
+                <div class="data-group" style="margin-bottom: 0;">
+                    <span class="data-label">PUERTO</span>
+                    <span class="data-value" id="server-port">25565</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn-primary" id="copy-btn" onclick="copyIP()">
+                    <i class="fas fa-copy"></i> COPIAR IP
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-white" id="modalidades">
+        <div class="container">
+            <h2 class="section-title">NUESTRO SERVIDOR</h2>
+            
+            <div class="grid-container">
+                <article class="service-card">
+                    <h3>01. SUPERVIVENCIA</h3>
+                    <p>Explora, recolecta recursos y sobrevive en un entorno desafiante junto a otros jugadores de la comunidad.</p>
+                </article>
+                <article class="service-card">
+                    <h3>02. ECONOMÍA</h3>
+                    <p>Comercia con otros jugadores, establece tiendas y conviértete en el jugador más rico de Calpulalpan.</p>
+                </article>
+                <article class="service-card">
+                    <h3>03. CONSTRUCCIÓN</h3>
+                    <p>Participa en la recreación de lugares o construye tu propia casa en las parcelas disponibles.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="lugares">
+        <div class="container">
+            <h2 class="portfolio-title">LUGARES EMBLEMÁTICOS</h2>
+            
+            <div class="grid-container">
+                
+                <article class="project-card">
+                    <img src="assets/img/parroquia.png" alt="Parroquia de San Antonio en Minecraft" class="project-img">
+                    <div class="project-content">
+                        <span class="category-badge">Zona Centro</span>
+                        <h3 style="margin-bottom: 10px; color: white;">Parroquia de San Antonio</h3>
+                        <p style="color: #ccc; font-size: 0.9rem;">Recreación a escala en Minecraft del centro histórico y la parroquia.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <img src="assets/img/parque.png" alt="Parque Central en Minecraft" class="project-img">
+                    <div class="project-content">
+                        <span class="category-badge">Naturaleza</span>
+                        <h3 style="margin-bottom: 10px; color: white;">Parque Central</h3>
+                        <p style="color: #ccc; font-size: 0.9rem;">El punto de encuentro de todos los jugadores. Kiosco y áreas verdes recreadas fielmente.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <img src="assets/img/estacion.png" alt="Antigua Estación en Minecraft" class="project-img">
+                    <div class="project-content">
+                        <span class="category-badge">Historia</span>
+                        <h3 style="margin-bottom: 10px; color: white;">Antigua Estación</h3>
+                        <p style="color: #ccc; font-size: 0.9rem;">Revive la historia ferroviaria de Calpulalpan dentro del juego.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            
+            <div class="footer-col">
+                <a href="#" style="text-decoration: none;">
+                    <span style="font-family:'Montserrat'; font-weight:900; font-size:1.6rem; color:white; display:block; margin-bottom:15px; letter-spacing: -1px;">
+                        CALPULALPAN<span class="text-yellow">.ORG</span>
+                    </span>
+                </a>
+                <p>Servidor de Minecraft dedicado a la recreación virtual de Calpulalpan, Tlaxcala. Únete a la comunidad más creativa.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>ENLACES ÚTILES</h4>
+                <ul>
+                    <li><a href="#">Reglas del Servidor</a></li>
+                    <li><a href="#">Rango y VIPs</a></li>
+                    <li><a href="#">Soporte</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col" id="contacto">
+                <h4>COMUNIDAD</h4>
+                <ul>
+                    <li>📍 Tlaxcala, México</li>
+                    <li>🎮 IP: srv1546466.hstgr.cloud</li>
+                    <li>✉️ contacto@calpulalpan.org</li>
+                </ul>
+
+                <div style="margin-top: 20px; display: flex; gap: 15px;">
+                    <a href="#" target="_blank" style="font-size: 1.2rem; color: white; transition: 0.3s;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='white'">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" target="_blank" style="font-size: 1.2rem; color: white; transition: 0.3s;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='white'">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="#" target="_blank" style="font-size: 1.2rem; color: white; transition: 0.3s;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='white'">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" target="_blank" style="font-size: 1.2rem; color: white; transition: 0.3s;" onmouseover="this.style.color='#FFD700'" onmouseout="this.style.color='white'">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; border-top: 1px solid #222; padding-top: 30px;" class="container">
+            <p style="font-size: 0.9rem; color: #777;">
+                &copy; 2026 Calpulalpan.org. Desarrollado por <a href="https://www.intlax.cloud" target="_blank" style="color: #999; text-decoration: underline;">Intlax.cloud</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica del menú hamburguesa
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        const navOverlay = document.getElementById('navOverlay');
+        const menuLinks = navMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+            menuBtn.innerHTML = navMenu.classList.contains('active') ? '✕' : '☰';
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        navOverlay.addEventListener('click', toggleMenu);
+        
+        // Cerrar menú al dar clic en enlaces
+        menuLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Script para Copiar IP
+        function copyIP() {
+            const ip = document.getElementById('server-ip').innerText;
+            const port = document.getElementById('server-port').innerText;
+            const fullIP = `${ip}:${port}`;
+            
+            navigator.clipboard.writeText(fullIP).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const originalHtml = btn.innerHTML;
+                
+                btn.innerHTML = '<i class="fas fa-check"></i> ¡COPIADO!';
+                btn.style.backgroundColor = '#10B981'; // Un verde brillante para éxito
+                btn.style.color = '#fff';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.style.backgroundColor = 'var(--yellow-accent)';
+                    btn.style.color = 'var(--dark-bg)';
+                }, 2500);
+            }).catch(err => {
+                console.error('Error al intentar copiar:', err);
+                alert('Hubo un error al copiar.');
+            });
+        }
+    </script>
+
+    <!-- Particles.js Script -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": ["#ffffff", "#FFD700"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": false },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 200, "line_linked": { "opacity": 0.8 } },
+                    "push": { "particles_nb": 4 }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
