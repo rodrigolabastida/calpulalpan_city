@@ -5,6 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Descubre un mundo alterno. La recreación virtual de Calpulalpan, Tlaxcala, diseñada para la comunidad en Minecraft.">
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calpulalpan.org/">
+    <meta property="og:title" content="Calpulalpan.org | Servidor de Minecraft">
+    <meta property="og:description" content="Descubre un mundo alterno. La recreación virtual de Calpulalpan, Tlaxcala, diseñada para la comunidad en Minecraft.">
+    <meta property="og:image" content="https://calpulalpan.org/assets/img/portada.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://calpulalpan.org/">
+    <meta property="twitter:title" content="Calpulalpan.org | Servidor de Minecraft">
+    <meta property="twitter:description" content="Descubre un mundo alterno. La recreación virtual de Calpulalpan, Tlaxcala, diseñada para la comunidad en Minecraft.">
+    <meta property="twitter:image" content="https://calpulalpan.org/assets/img/portada.png">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +53,8 @@
             letter-spacing: 1px;
             margin-top: 0;
         }
+        
+        .logo-font { font-size: 1.5rem; }
 
         .text-yellow { color: var(--yellow-accent); }
         a { text-decoration: none; color: inherit; transition: 0.3s; }
@@ -331,10 +347,20 @@
         .footer-col a:hover { color: var(--yellow-accent); }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3.2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 0.8rem; }
+            .section-title, .portfolio-title { font-size: 2.2rem; }
+            .server-card { min-width: 240px; }
+            .data-value { font-size: 1.1rem; }
         }
         @media (max-width: 480px) {
-            .hero h1 { font-size: 2.6rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero-subtitle { font-size: 0.7rem; }
+            .section-title, .portfolio-title { font-size: 1.8rem; }
+            .server-card { min-width: 100%; padding: 20px 15px; box-sizing: border-box; }
+            .data-value { font-size: 0.9rem; }
+            .btn-primary { font-size: 0.75rem; padding: 12px 15px; width: 100%; justify-content: center; box-sizing: border-box; }
+            .logo-font { font-size: 1.2rem; }
         }
 
     </style>
@@ -342,7 +368,7 @@
 <body>
 
     <header>
-        <div class="logo-font" style="font-size: 1.5rem;">
+        <div class="logo-font">
             CALPULALPAN<span class="text-yellow">.ORG</span>
         </div>
         <div class="menu-btn" id="menuBtn">☰</div>
