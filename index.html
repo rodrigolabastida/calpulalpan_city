@@ -34,12 +34,10 @@
         }
 
         h1, h2, h3, h4, .logo-font {
-            font-family: 'Press Start 2P', 'Anton', sans-serif;
+            font-family: 'Anton', sans-serif;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-top: 0;
-            text-shadow: 3px 3px 0px rgba(0,0,0,0.8);
-            line-height: 1.4;
         }
 
         .text-yellow { color: var(--yellow-accent); }
@@ -154,11 +152,20 @@
             pointer-events: auto; /* Buttons and cards must be clickable */
         }
 
-        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 { 
+            font-size: 3.2rem; 
+            line-height: 1.4; 
+            margin-bottom: 20px; 
+            font-family: 'Press Start 2P', 'Anton', sans-serif;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+        }
         
         .hero-subtitle {
-            font-size: 1.2rem; font-weight: 300; color: #ccc; margin-bottom: 15px;
-            text-transform: uppercase; letter-spacing: 2px;
+            font-size: 0.95rem; color: #ccc; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 1.5px;
+            font-family: 'Press Start 2P', 'Anton', sans-serif;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+            line-height: 1.6;
         }
 
         /* Server Card adaptada al estilo oscuro/amarillo */
@@ -243,15 +250,11 @@
         }
 
         .service-card {
-            background: #c6c6c6; padding: 40px 30px; border-radius: 0px;
-            box-shadow: 10px 10px 0px rgba(0,0,0,0.2); 
-            border-top: 4px solid #fff; border-left: 4px solid #fff;
-            border-bottom: 4px solid #555; border-right: 4px solid #555;
-            text-align: left; transition: 0.3s;
-            animation: floatItem 4s ease-in-out infinite;
+            background: white; padding: 40px 30px; border-radius: 12px;
+            box-shadow: var(--shadow-soft); border: 1px solid #eee; text-align: left; transition: 0.3s;
         }
-        .service-card:hover { transform: scale(1.05) translateY(-5px); box-shadow: 15px 15px 0px rgba(0,0,0,0.3); z-index: 10; position: relative;}
-        .service-card h3 { color: #333; font-size: 1.1rem; margin-bottom: 15px; text-shadow: 2px 2px 0px #aaa; }
+        .service-card:hover { border-bottom: 4px solid var(--yellow-accent); transform: translateY(-5px); }
+        .service-card h3 { color: var(--dark-bg); font-size: 1.6rem; margin-bottom: 15px; }
 
         /* --- SECCIÓN OSCURA --- */
         .portfolio-section {
@@ -268,18 +271,16 @@
         }
 
         .project-card {
-            background-color: #3b3b3b;
-            border-radius: 0px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+            box-shadow: var(--shadow-dark);
             text-align: left;
             transition: 0.3s;
-            border-top: 4px solid #6c6c6c; border-left: 4px solid #6c6c6c;
-            border-bottom: 4px solid #1c1c1c; border-right: 4px solid #1c1c1c;
-            animation: floatItem 5s ease-in-out infinite reverse;
+            border: 1px solid #333;
         }
 
-        .project-card:hover { transform: scale(1.05); box-shadow: 15px 15px 0px rgba(0,0,0,0.7); z-index: 10; position: relative;}
+        .project-card:hover { transform: translateY(-5px); border-color: var(--yellow-accent); }
 
         .project-img {
             width: 100%;
